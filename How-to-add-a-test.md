@@ -36,6 +36,8 @@ You can now simply run the test case according to the [offical voc documentation
 To test that the function has the correct Python behavior when it comes to invalid inputs and other exceptional situations, the `@expectedFailure` decorator can be used to notify the testing framework that the executed code should fail. 
 
 ```python
+from unittest import expectedFailure
+
 class MathModuleTests(TranspileTestCase):
     @expectedFailure
     def test_sqrt_failure(self):
@@ -47,6 +49,9 @@ class MathModuleTests(TranspileTestCase):
 
 By inherit from `NotImplementedToExpectedFailure` it is possible to create a test suite that include tests for all functions of a module even though these functions haven't been implemented yet. This can be useful by allowing the developers to see clearly which methods have not been implemented yet without failing the test suite. The `NotImplementedToExpectedFailure` class allows the `@expectedFailure` decorator to catch functions that haven't been implemented yet.
 ```python
+from unittest import expectedFailure
+from ..utils import TranspileTestCase, NotImplementedToExpectedFailure
+
 class MathModuleTests(NotImplementedToExpectedFailure, TranspileTestCase):
     @expectedFailure
     def test_pow(self):
