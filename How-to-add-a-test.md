@@ -32,3 +32,26 @@ class MathModuleTests(TranspileTestCase):
 `assertCodeExecution` is a function inherited from `TranspileTestCase` which runs the given code "as native python, and under Java and check the output is identical".
 
 You can now simply run the test case according to the [offical voc documentation](https://voc.readthedocs.io/en/latest/how-to/development-env.html), i.e., using the command: `python setup.py test -s tests.stdlib.test_math.MathModuleTests`.
+
+To test that the function has the correct Python behavior when it comes to invalid inputs and other exceptional situations, the `@expectedFailure` decorator can be used to notify the testing framework that the executed code should fail. 
+
+```python
+class MathModuleTests(TranspileTestCase):
+    @expectedFailure
+    def test_sqrt_failure(self):
+        self.assertCodeExecution("""
+            import math
+            print(math.sqrt("not a number"))
+            """)
+```
+
+By inherit from `NotImplementedToExpectedFailure` it is possible to create a test suite that include tests for all functions of a module even though these functions haven't been implemented yet. This can be useful by allowing the developers to see clearly which methods have not been implemented yet without failing the test suite. The `NotImplementedToExpectedFailure` class allows the `@expectedFailure` decorator to catch functions that haven't been implemented yet.
+```python
+class MathModuleTests(NotImplementedToExpectedFailure, TranspileTestCase):
+    @expectedFailure
+    def test_pow(self):
+        self.assertCodeExecution("""
+            import math
+            print(math.pow(2.0, 3.0)) # <-- math.pow not implemented
+            """)
+```
