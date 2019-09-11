@@ -1,3 +1,5 @@
+Authored by Pair 2: Jonas Norlinder, Joel Westerlund
+
 # How to add a test for math module
 All tests are found in `voc/tests`. Since math is a part of `stdlib` one should create `test_math.py` within `voc/tests/stdlib`.
 
