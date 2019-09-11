@@ -1,3 +1,5 @@
+Authored by Pair 1: Michael Rehn, Adam Inersjö, Melker Österberg
+
 # How to add a test for a python module
 
 Assume we want to implement the `math` python module to the voc transpiler. Before we write any code, it is a good idea to write a test for the function in the module that we want to implement.
