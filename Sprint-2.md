@@ -1,6 +1,9 @@
 # Sprint 2
 Code revision after sprint resides in tag [`sprint2-submission`](https://github.com/Melkster/voc/tree/sprint2-submission) (or commit hash [`TBD`](https://github.com/Melkster/voc/tree/TBD)).
 
+## Pair 1
+We started with testing with *all* types of input. We later on gave up on this and rewrote for bare minimum because of time constraints.
+
 ## Code Changes
 All changelog along with all code changes can be seen here: https://github.com/Melkster/voc/compare/sprint1-submission...sprint2-submission
 
