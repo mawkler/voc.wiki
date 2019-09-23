@@ -1,19 +1,30 @@
-# Sprint 2
-Code revision after sprint resides in tag [`sprint2-submission`](https://github.com/Melkster/voc/tree/sprint2-submission) (or commit hash [`3be165ceec964297f73cc2c39183d510c6a257fe`](https://github.com/Melkster/voc/tree/3be165ceec964297f73cc2c39183d510c6a257fe)).
+---
+title: 'Sprint 2'
+subtitle: 'Sprint 2 Submission for Group F'
+author:
+- Michael Rehn
+- Jonas Norlinder
+- Adam Inersjö
+- Melker Österberg
+- Joel Westerlund
+geometry:
+- margin=1in
+colorlinks: true
+---
 
-## Pair 1
-We started with testing with *all* types of input. We later on gave up on this and rewrote for bare minimum because of time constraints.
+# Sprint 2
+Code revision after sprint resides in tag [`sprint2-submission`](https://github.com/Melkster/voc/tree/sprint2-submission) (or commit hash [`3be165c`](https://github.com/Melkster/voc/tree/3be165ceec964297f73cc2c39183d510c6a257fe)).
 
 ## Code Changes
-All changelog along with all code changes can be seen here: https://github.com/Melkster/voc/compare/sprint1-submission...sprint2-submission
+All commits along with all code changes can be seen here at [https://github.com/Melkster/voc/compare/sprint1-submission...sprint2-submission](https://github.com/Melkster/voc/compare/sprint1-submission...sprint2-submission)
 
-## Datetime tests
+# Datetime tests
 We have implemented `datetime.date` and `datetime.timedelta`. To run their tests simply run
 ```sh
 ant java && python setup.py test -s tests.stdlib.test_datetime.DatetimeModuleTests
 ```
 
-## List tests
+# List tests
 We have added JUnit tests for the data type `List`. To run the tests, simply run
 ```sh
 make test
@@ -21,10 +32,14 @@ make test
 in the voc directory.
 
 ## Notes of implementation of List methods
+### Notes from Pair 2
 * `public org.python.Object __imul__(org.python.Object other)` (e.g. my_list *= 5) had exactly same implementation as `__mul__` (e.g. new_list = my_list * 5), i.e., it didn't change the list in place. Though, the assignment operator does overwrite the old list. Can perhaps be made more efficient to edit list in place?
 * `public org.python.Object __rmul__(org.python.Object other)` is not implemented
 * `public org.python.Object index(org.python.Object item, org.python.Object start, org.python.Object end)`, if an item is not found, it will throw a ValueError. However, this only works when the item not found is an integer, since it formats the error message with "%d" format code. Thus, even if the method "works" with arbitrary types, it will throw an unexpected exception
 * `public org.python.Object __iadd__(org.python.Object other)` doesn't update `this.value` for types `org.python.types.Tuple`, `org.python.types.Set`. According to documentation it should `Implement self+=value`. If one uses the returned value we get the excepted result (but is incorrect).
+
+### Notes from Pair 1
+We started with testing with *all* types of input. We later on gave up on this and rewrote for bare minimum because of time constraints.
 
 ## Runtime measurements
 All tests were run on the same hardware:
@@ -52,568 +67,47 @@ OK (88 tests)
 We were not able to extract the python test suite coverage
 
 ### JUnit test suite coverage
-<table>
-  <thead>
-    <tr>
-      <td>Element</td>
-      <td>Cov.</td>
-      <td>Cov.</td>
-      <td>Missed</td>
-      <td>Cxty</td>
-      <td>Missed</td>
-      <td>Lines</td>
-      <td>Missed</td>
-      <td>Methods</td>
-    </tr>
-  </thead>
-  <tfoot>
-    <tr>
-      <td>Total</td>
-      <td>43%</td>
-      <td>42%</td>
-      <td>97</td>
-      <td>170</td>
-      <td>203</td>
-      <td>368</td>
-      <td>9</td>
-      <td>41</td>
-    </tr>
-  </tfoot>
-  <tbody>
-    <tr>
-      <td>
-        <p>insert(Object, Object)</p>
-      </td>
-      <td>100%</td>
-      <td>90%</td>
-      <td>1</td>
-      <td>6</td>
-      <td>0</td>
-      <td>11</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>pop(Object)</p>
-      </td>
-      <td>100%</td>
-      <td>100%</td>
-      <td>0</td>
-      <td>6</td>
-      <td>0</td>
-      <td>10</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>remove(Object)</p>
-      </td>
-      <td>100%</td>
-      <td>100%</td>
-      <td>0</td>
-      <td>3</td>
-      <td>0</td>
-      <td>6</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>sort(Object, Object)</p>
-      </td>
-      <td>100%</td>
-      <td>100%</td>
-      <td>0</td>
-      <td>4</td>
-      <td>0</td>
-      <td>6</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__contains__(Object)</p>
-      </td>
-      <td>100%</td>
-      <td>100%</td>
-      <td>0</td>
-      <td>3</td>
-      <td>0</td>
-      <td>7</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>count(Object)</p>
-      </td>
-      <td>100%</td>
-      <td>100%</td>
-      <td>0</td>
-      <td>3</td>
-      <td>0</td>
-      <td>6</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>toPositiveIndex(int)</p>
-      </td>
-      <td>100%</td>
-      <td>100%</td>
-      <td>0</td>
-      <td>2</td>
-      <td>0</td>
-      <td>3</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__bool__()</p>
-      </td>
-      <td>100%</td>
-      <td>100%</td>
-      <td>0</td>
-      <td>2</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>copy()</p>
-      </td>
-      <td>100%</td>
-      <td>n/a</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>List()</p>
-      </td>
-      <td>100%</td>
-      <td>n/a</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>3</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>append(Object)</p>
-      </td>
-      <td>100%</td>
-      <td>n/a</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>2</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__hash__()</p>
-      </td>
-      <td>100%</td>
-      <td>n/a</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>List(List)</p>
-      </td>
-      <td>100%</td>
-      <td>n/a</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>3</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__len__()</p>
-      </td>
-      <td>100%</td>
-      <td>n/a</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__iter__()</p>
-      </td>
-      <td>100%</td>
-      <td>n/a</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__reversed__()</p>
-      </td>
-      <td>100%</td>
-      <td>n/a</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>clear()</p>
-      </td>
-      <td>100%</td>
-      <td>n/a</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>2</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>reverse()</p>
-      </td>
-      <td>100%</td>
-      <td>n/a</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>2</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>hashCode()</p>
-      </td>
-      <td>100%</td>
-      <td>n/a</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>toJava()</p>
-      </td>
-      <td>100%</td>
-      <td>n/a</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>isHashable()</p>
-      </td>
-      <td>100%</td>
-      <td>n/a</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__mul__(Object)</p>
-      </td>
-      <td>87%</td>
-      <td>87%</td>
-      <td>1</td>
-      <td>5</td>
-      <td>1</td>
-      <td>13</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__eq__(Object)</p>
-      </td>
-      <td>86%</td>
-      <td>50%</td>
-      <td>1</td>
-      <td>2</td>
-      <td>1</td>
-      <td>4</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__imul__(Object)</p>
-      </td>
-      <td>86%</td>
-      <td>87%</td>
-      <td>1</td>
-      <td>5</td>
-      <td>1</td>
-      <td>12</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>index(Object, Object, Object)</p>
-      </td>
-      <td>68%</td>
-      <td>70%</td>
-      <td>4</td>
-      <td>11</td>
-      <td>10</td>
-      <td>22</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__add__(Object)</p>
-      </td>
-      <td>61%</td>
-      <td>50%</td>
-      <td>1</td>
-      <td>2</td>
-      <td>2</td>
-      <td>7</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__setitem__(Object, Object)</p>
-      </td>
-      <td>52%</td>
-      <td>60%</td>
-      <td>3</td>
-      <td>6</td>
-      <td>8</td>
-      <td>18</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>extend(Object)</p>
-      </td>
-      <td>44%</td>
-      <td>30%</td>
-      <td>11</td>
-      <td>16</td>
-      <td>18</td>
-      <td>29</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>List(Object[], Map)</p>
-      </td>
-      <td>41%</td>
-      <td>41%</td>
-      <td>5</td>
-      <td>7</td>
-      <td>14</td>
-      <td>22</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__iadd__(Object)</p>
-      </td>
-      <td>40%</td>
-      <td>35%</td>
-      <td>13</td>
-      <td>15</td>
-      <td>19</td>
-      <td>28</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__delitem__(Object)</p>
-      </td>
-      <td>36%</td>
-      <td>40%</td>
-      <td>4</td>
-      <td>6</td>
-      <td>10</td>
-      <td>18</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__getitem__(Object)</p>
-      </td>
-      <td>8%</td>
-      <td>9%</td>
-      <td>21</td>
-      <td>22</td>
-      <td>45</td>
-      <td>51</td>
-      <td>0</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__lt__(Object)</p>
-      </td>
-      <td>0%</td>
-      <td>0%</td>
-      <td>6</td>
-      <td>6</td>
-      <td>15</td>
-      <td>15</td>
-      <td>1</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__le__(Object)</p>
-      </td>
-      <td>0%</td>
-      <td>0%</td>
-      <td>6</td>
-      <td>6</td>
-      <td>15</td>
-      <td>15</td>
-      <td>1</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__gt__(Object)</p>
-      </td>
-      <td>0%</td>
-      <td>0%</td>
-      <td>6</td>
-      <td>6</td>
-      <td>15</td>
-      <td>15</td>
-      <td>1</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__ge__(Object)</p>
-      </td>
-      <td>0%</td>
-      <td>0%</td>
-      <td>6</td>
-      <td>6</td>
-      <td>15</td>
-      <td>15</td>
-      <td>1</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__repr__()</p>
-      </td>
-      <td>0%</td>
-      <td>0%</td>
-      <td>3</td>
-      <td>3</td>
-      <td>10</td>
-      <td>10</td>
-      <td>1</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__format__()</p>
-      </td>
-      <td>0%</td>
-      <td>n/a</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__rmul__(Object)</p>
-      </td>
-      <td>0%</td>
-      <td>n/a</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__round__(Object)</p>
-      </td>
-      <td>0%</td>
-      <td>n/a</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>
-        <p>__setattr_null(String, Object)</p>
-      </td>
-      <td>0%</td>
-      <td>n/a</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-    </tr>
-  </tbody>
-</table>
-<p>&nbsp;</p>
-
+Element                             Instruction Cov. Branch Cov.
+----------------------------------- ---------------- -----------
+insert(Object, Object)              100%             90%        
+pop(Object)                         100%             100%       
+remove(Object)                      100%             100%       
+sort(Object, Object)                100%             100%       
+\_\_contains\_\_(Object)            100%             100%       
+count(Object)                       100%             100%       
+toPositiveIndex(int)                100%             100%       
+\_\_bool\_\_()                      100%             100%       
+copy()                              100%             n/a        
+List()                              100%             n/a        
+append(Object)                      100%             n/a        
+\_\_hash\_\_()                      100%             n/a        
+List(List)                          100%             n/a        
+\_\_len\_\_()                       100%             n/a        
+\_\_iter\_\_()                      100%             n/a        
+\_\_reversed\_\_()                  100%             n/a        
+clear()                             100%             n/a        
+reverse()                           100%             n/a        
+hashCode()                          100%             n/a        
+toJava()                            100%             n/a        
+isHashable()                        100%             n/a        
+\_\_mul\_\_(Object)                 87%              87%        
+\_\_eq\_\_(Object)                  86%              50%        
+\_\_imul\_\_(Object)                86%              87%        
+index(Object, Object, Object)       68%              70%        
+\_\_add\_\_(Object)                 61%              50%        
+\_\_setitem\_\_(Object, Object)     52%              60%        
+extend(Object)                      44%              30%        
+List(Object\[\], Map)               41%              41%        
+\_\_iadd\_\_(Object)                40%              35%        
+\_\_delitem\_\_(Object)             36%              40%        
+\_\_getitem\_\_(Object)             8%               9%         
+\_\_lt\_\_(Object)                  0%               0%         
+\_\_le\_\_(Object)                  0%               0%         
+\_\_gt\_\_(Object)                  0%               0%         
+\_\_ge\_\_(Object)                  0%               0%         
+\_\_repr\_\_()                      0%               0%         
+\_\_format\_\_()                    0%               n/a        
+\_\_rmul\_\_(Object)                0%               n/a        
+\_\_round\_\_(Object)               0%               n/a        
+\_\_setattr\_null(String, Object)   0%               n/a        
+Total                               43%              42%        
