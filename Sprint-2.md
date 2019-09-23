@@ -14,7 +14,7 @@ documentclass: article
 numbersections: true
 ---
 
-# Sprint 2
+# Latest Code Revision
 Code revision after sprint resides in tag [`sprint2-submission`](https://github.com/Melkster/voc/tree/sprint2-submission) (or commit hash [`3be165c`](https://github.com/Melkster/voc/tree/3be165ceec964297f73cc2c39183d510c6a257fe)).
 
 ## Code Changes
