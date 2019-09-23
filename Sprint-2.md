@@ -10,6 +10,8 @@ author:
 geometry:
 - margin=1in
 colorlinks: true
+documentclass: article
+numbersections: true
 ---
 
 # Sprint 2
