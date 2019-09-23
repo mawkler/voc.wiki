@@ -34,7 +34,8 @@ OK
 
 ## JUnit test suite
 ```
-Time: 0.183                                                                                                                                                                                                                                                                                                                                           OK (88 tests)
+Time: 0.183
+OK (88 tests)
 ```
 
 # Coverage report
