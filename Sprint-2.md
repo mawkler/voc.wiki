@@ -1,23 +1,29 @@
-# Datetime tests
+# Sprint 2
+Code revision after sprint resides in tag [`sprint2-submission`](https://github.com/Melkster/voc/tree/sprint2-submission) (or commit hash [`TBD`](https://github.com/Melkster/voc/tree/TBD)).
+
+## Code Changes
+All changelog along with all code changes can be seen here: https://github.com/Melkster/voc/compare/sprint1-submission...sprint2-submission
+
+## Datetime tests
 We have implemented `datetime.date` and `datetime.timedelta`. To run their tests simply run
 ```sh
 ant java && python setup.py test -s tests.stdlib.test_datetime.DatetimeModuleTests
 ```
 
-# List tests
+## List tests
 We have added JUnit tests for the data type `List`. To run the tests, simply run
 ```sh
 make test
 ```
 in the voc directory.
 
-# Notes of implementation of List methods
+## Notes of implementation of List methods
 * `public org.python.Object __imul__(org.python.Object other)` (e.g. my_list *= 5) had exactly same implementation as `__mul__` (e.g. new_list = my_list * 5), i.e., it didn't change the list in place. Though, the assignment operator does overwrite the old list. Can perhaps be made more efficient to edit list in place?
 * `public org.python.Object __rmul__(org.python.Object other)` is not implemented
 * `public org.python.Object index(org.python.Object item, org.python.Object start, org.python.Object end)`, if an item is not found, it will throw a ValueError. However, this only works when the item not found is an integer, since it formats the error message with "%d" format code. Thus, even if the method "works" with arbitrary types, it will throw an unexpected exception
 * `public org.python.Object __iadd__(org.python.Object other)` doesn't update `this.value` for types `org.python.types.Tuple`, `org.python.types.Set`. According to documentation it should `Implement self+=value`. If one uses the returned value we get the excepted result (but is incorrect).
 
-# Runtime measurements
+## Runtime measurements
 All tests were run on the same hardware:
 ```
 Computer model: HP Spectre x360 (late 2017)
@@ -25,24 +31,24 @@ Installed RAM: 16GB
 CPU: Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz   1.99GHz
 ```
 
-## Python test suite
+### Python test suite
 ```
 Ran 27 tests in 18.144s
 
 OK
 ```
 
-## JUnit test suite
+### JUnit test suite
 ```
 Time: 0.183
 OK (88 tests)
 ```
 
-# Coverage report
-## Python test suite coverage
+## Coverage report
+### Python test suite coverage
 We were not able to extract the python test suite coverage
 
-## JUnit test suite coverage
+### JUnit test suite coverage
 <table>
   <thead>
     <tr>
