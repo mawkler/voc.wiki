@@ -18,9 +18,30 @@ in the voc directory.
 * `public org.python.Object __iadd__(org.python.Object other)` doesn't update `this.value` for types `org.python.types.Tuple`, `org.python.types.Set`. According to documentation it should `Implement self+=value`. If one uses the returned value we get the excepted result (but is incorrect).
 
 # Runtime measurements
+All tests were run on the same hardware:
+```
+Computer model: HP Spectre x360 (late 2017)
+Installed RAM: 16GB 
+CPU: Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz   1.99GHz
+```
+
+## Python test suite
+```
+Ran 27 tests in 18.144s
+
+OK
+```
+
+## JUnit test suite
+```
+Time: 0.183                                                                                                                                                                                                                                                                                                                                           OK (88 tests)
+```
 
 # Coverage report
+## Python test suite coverage
+We were not able to extract the python test suite coverage
 
+## JUnit test suite coverage
 <table>
   <thead>
     <tr>
