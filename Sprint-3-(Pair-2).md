@@ -25,6 +25,10 @@ These workloads can be found implemented in both python and java in the branch `
 
 All code changes from last sprint up until this can be found [here](https://github.com/Melkster/voc/compare/sprint2-submission...pair2-workloads).
 
+# Profiling hot spots for java workloads
+
+TBD
+
 # Conjectured Alternative Implementation
 ## SumNumbers
 
