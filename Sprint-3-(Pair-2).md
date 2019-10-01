@@ -54,7 +54,7 @@ In regards to memory usage, there will be the same consequences as descibed in `
 
 When measuring the performance between the `ArrayList` and `LinkedList` implementation we got the following result
 
-![http://user.it.uu.se/~mire2439/measurements-sprint3.pdf](http://user.it.uu.se/~mire2439/measurements-sprint3.pdf)
+![A chart showing the runtime speed of the original implementation (`ArrayList`) and the alternative implementation `LinkedList`, normalized with respect to the original implementation.](http://user.it.uu.se/~mire2439/measurements-sprint3.pdf)
 
 which matches closely to what we conjectured in the previous section, where all workloads but `InsertMany` are slower in the alternative implementation than its original implementation.
 
