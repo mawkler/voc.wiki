@@ -18,7 +18,7 @@ numbersections: true
 2. Insert many items into the beginning of a list (codename: InsertMany)
 3. Remove elements from a list at random indexes (codename: RandomRemovesList)
 
-These workloads can be found implemented in both python and java in the branch `pair2/workloads` under the tag [`pair2-workloads`](https://github.com/Melkster/voc/tree/pair2-workloads) under the folder `https://github.com/Melkster/voc/tree/pair2-workloads/profiling`.
+These workloads can be found implemented in both python and java in the branch `pair2/workloads` under the tag [`pair2-workloads`](https://github.com/Melkster/voc/tree/pair2-workloads) under the folder [`profiling`](https://github.com/Melkster/voc/tree/pair2-workloads/profiling).
 
 All code changes from last sprint up until this can be found [here](https://github.com/Melkster/voc/compare/sprint2-submission...pair2-workloads).
 
@@ -27,6 +27,11 @@ All code changes from last sprint up until this can be found [here](https://gith
 TBD
 
 # Conjectured Alternative Implementation
+
+The alternative implementation can be found in the branch `pair2/workloads` under the tag [`pair2-alternative-implementation`](https://github.com/Melkster/voc/tree/pair2-alternative-implementation).
+
+All code changes to implement the alternative implementation can be found [here](https://github.com/Melkster/voc/compare/pair2-workloads...pair2-alternative-implementation).
+
 ## SumNumbers
 
 _Current implementation: ArrayList, alternative implementation: LinkedList_
