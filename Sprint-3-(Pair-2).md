@@ -12,9 +12,6 @@ documentclass: article
 numbersections: true
 ---
 
-# Pair
-Jonas+Adam+Michael
-
 # Workloads implemented
 
 1. Sum all integers in a big list (codename: SumNumbers)
