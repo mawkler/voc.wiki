@@ -49,3 +49,13 @@ _Current implementation: ArrayList, alternative implementation: LinkedList_
 The worst-case running time for `ArrayList` is achieved when removing the first element, which will be `O(n)` since we have to shift the entire array. The worst-case running time for `LinkedList` is achieved when removing the element in the middle (since it's double linked), we have to traverse the list and update the pointer; the running time is then `O(n)`. Just as in the cases for `InsertMany` and `SumNumbers` workloads, the `LinkedList` implementation will have considerably worse spatial locality which increases the risk of cache misses. Since we are removing at random position both data structures will have the same temporal locality. Different from `SumNumbers` workload, the `RandomRemove` workload with `LinkedList` implementation would not be saved by temporal locality, and thus perform considerably worse than its `ArrayList` implementation.
 
 In regards to memory usage, there will be the same consequences as descibed in `SumNumbers`.
+
+# Performance measurements
+
+When measuring the performance between the `ArrayList` and `LinkedList` implementation we got the following result
+
+![http://user.it.uu.se/~mire2439/measurements-sprint3.pdf](http://user.it.uu.se/~mire2439/measurements-sprint3.pdf)
+
+which matches closely to what we conjectured in the previous section, where all workloads but `InsertMany` are slower in the alternative implementation than its original implementation.
+
+An interesting note is that we conjectured that both `SumNumbers` and `RandomRemovesList` ought to be slower in the new implementation due to worse spatial locality, however, `RandomRemovesList` seems to have been affected much more. The reason for this are most likely that `RandomRemovesList` are have to traverse through the list many times and remove a node for each operation, while `SumNumbers` simply traverses through the list once. This leads to an exponential slow down for `RandomRemovesList` while only a linear one for `SumNumbers`.
