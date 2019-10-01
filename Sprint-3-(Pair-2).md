@@ -52,10 +52,9 @@ In regards to memory usage, there will be the same consequences as descibed in `
 
 # Performance measurements
 
-When measuring the performance between the `ArrayList` and `LinkedList` implementation we got the following result
+When measuring the performance between the `ArrayList` and `LinkedList` implementation we got the result seen in \autoref{fig:measurements}. The result matches closely to what we conjectured in the previous section, where all workloads but `InsertMany` are slower in the alternative implementation than its original implementation.
 
-![A chart showing the runtime speed of the original implementation (`ArrayList`) and the alternative implementation `LinkedList`, normalized with respect to the original implementation.](http://user.it.uu.se/~mire2439/measurements-sprint3.pdf)
+![A chart showing the runtime speed of the original implementation, `ArrayList`, and the alternative implementation `LinkedList`, normalized with respect to the original implementation.\label{fig:measurements}](http://user.it.uu.se/~mire2439/measurements-sprint3.pdf)
 
-which matches closely to what we conjectured in the previous section, where all workloads but `InsertMany` are slower in the alternative implementation than its original implementation.
 
-An interesting note is that we conjectured that both `SumNumbers` and `RandomRemovesList` ought to be slower in the new implementation due to worse spatial locality, however, `RandomRemovesList` seems to have been affected much more. The reason for this are most likely that `RandomRemovesList` are have to traverse through the list many times and remove a node for each operation, while `SumNumbers` simply traverses through the list once. This leads to an exponential slow down for `RandomRemovesList` while only a linear one for `SumNumbers`.
+An interesting note is that we conjectured that both `SumNumbers` and `RandomRemovesList` ought to be slower in the new implementation due to worse spatial locality. However, `RandomRemovesList` seems to have been more negatively affected than `SumNumbers`. The reason for this are most likely that `RandomRemovesList` are have to traverse through the list many times and remove a node for each operation, while `SumNumbers` simply traverses through the list once. This leads to an exponential slow down for `RandomRemovesList` while only a linear one for `SumNumbers`.
