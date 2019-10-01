@@ -1,12 +1,10 @@
 ---
 title: 'Sprint 3'
-subtitle: 'Sprint 3 Submission for Group F'
+subtitle: 'Sprint 3 Submission for Group F, Pair 2'
 author:
 - Michael Rehn
 - Jonas Norlinder
 - Adam Inersjö
-- Melker Österberg
-- Joel Westerlund
 geometry:
 - margin=1in
 colorlinks: true
