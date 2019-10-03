@@ -18,3 +18,35 @@ Joel+Melker
 1. Concatenate many big lists
 2. Sort a large list
 3. Many random reads in a big list
+
+These workloads can be found implemented in both python and java in the branch `pair1/workloads` under the tag [`pair1-workloads`](https://github.com/Melkster/voc/tree/pair1-workloads) under the folder [`profiling`](https://github.com/Melkster/voc/tree/pair1-workloads/profiling).
+
+All code changes from last sprint up until this can be found [here](https://github.com/Melkster/voc/compare/sprint2-submission...pair1-workloads).
+
+# Profiling hot spots for java workloads
+
+TBD
+
+# Conjectured Alternative Implementation
+
+In our new implementation we will change the internal representation of List from Java's ArrayList to LinkedList. Java's ArrayList uses an internal data structure consisting of an array.
+
+## Concatenate many big lists
+
+To concatenate Array Lists one would need to allocate new memory every time the array's previously allocated memory gets used up, and write every element of the list to the larger list. On the contrary, when concatenating a LinkedList less work is needed because one only needs to change the reference of the last pointer in the first list to the address of the head of the second list. In a LinkedList all data can reside where it was originally allocated, and doesn't need to be moved.
+
+Therefore, our theory is that list concatenation using LinkedList will be significantly faster.
+
+## Sort a large list
+
+If the elements in the list to be sorted are very large LinkedList would probably be faster than ArrayList because of the argument made previously, i.e. because reassigning pointers is faster than moving large chunks of data in the memory. However, if the elements are relatively small an ArrayList would probably be faster.
+
+One could guess that most sorting algorithms would have to traverse the list to make comparisons when sorting. Using ArrayList the elements would be stored consecutively in memory favouring the way data is passed from main memory into the cache. When sorting a LinkedList however, the data is scatted all over memory which in this case would make traversing it slower.
+
+Because we in our case are sorting integers (which are smaller than pointers) we believe that the ArrayList will be faster than LinkedList.
+
+## Read randomly from a list
+
+Every time an item is read from the list its address must be located. In the case of an ArrayList, this can be computed in constant time. However, when using a linked list one has to iterate through all preceding items in the list to find the correct address. Therefore we conjecture that the LinkedList is slower than the ArrayList.
+
+# Performance measurements
