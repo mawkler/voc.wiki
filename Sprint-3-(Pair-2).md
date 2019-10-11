@@ -24,7 +24,11 @@ All code changes from last sprint up until this can be found [here](https://gith
 
 # Profiling hot spots for java workloads
 
-TBD
+## Before Alternative Implementation
+
+## After Alternative Implementation
+
+
 
 # Conjectured Alternative Implementation
 
