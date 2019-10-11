@@ -24,8 +24,6 @@ All code changes from last sprint up until this can be found [here](https://gith
 
 # Profiling Hot Spots for Java Workloads
 
-# Performance
-
 ## SumNumbers 
 ### Before Alternative Implementation
 
