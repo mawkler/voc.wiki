@@ -22,13 +22,30 @@ These workloads can be found implemented in both python and java in the branch `
 
 All code changes from last sprint up until this can be found [here](https://github.com/Melkster/voc/compare/sprint2-submission...pair2-workloads).
 
-# Profiling hot spots for java workloads
+# Profiling Hot Spots for Java Workloads
 
-## Before Alternative Implementation
+# Performance
 
-## After Alternative Implementation
+## SumNumbers
+* **Runtime**: 0.009499 s
+* **Memory usage**: 12.29 MB
 
+![](http://user.it.uu.se/~jono4597/mp_course/sprint3/sum_numbers_class_profile.png)
+![](http://user.it.uu.se/~jono4597/mp_course/sprint3/sum_numbers_method_profile.png)
 
+## InsertMany
+* **Runtime**: 0.795548 s
+* **Memory usage**: 56.11 MB
+
+![](http://user.it.uu.se/~jono4597/mp_course/sprint3/insert_many_class_profile.png)
+![](http://user.it.uu.se/~jono4597/mp_course/sprint3/insert_many_method_profile.png)
+
+## RandomRemoves
+* **Runtime**: 1.028677 s
+* **Memory usage**: 212.9 MB
+
+![](http://user.it.uu.se/~jono4597/mp_course/sprint3/random_removes_class_profile.png)
+![](http://user.it.uu.se/~jono4597/mp_course/sprint3/random_removes_method_profile.png)
 
 # Conjectured Alternative Implementation
 
