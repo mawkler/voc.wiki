@@ -24,37 +24,6 @@ These workloads can be found implemented in both python and java in the branch `
 
 All code changes from last sprint up until this can be found [here](https://github.com/Melkster/voc/compare/sprint2-submission...pair2-workloads).
 
-# Profiling Hot Spots for Java Workloads
-
-## SumNumbers 
-### Before Alternative Implementation
-
-![](http://user.it.uu.se/~jono4597/mp_course/sprint3/sum_numbers_method_profile.png)
-
-### After Alternative Implementation
-
-![](http://user.it.uu.se/~mire2439/sumnumbers-linkedlist.jpg)
-
-## InsertMany 
-
-### Before Alternative Implementation
-
-![](http://user.it.uu.se/~jono4597/mp_course/sprint3/insert_many_method_profile.png)
-
-### After Alternative Implementation
-
-![](http://user.it.uu.se/~mire2439/insertmany-linkedlist.jpg)
-
-## RandomRemoves
-
-### Before Alternative Implementation
-
-![](http://user.it.uu.se/~jono4597/mp_course/sprint3/random_removes_method_profile.png)
-
-### After Alternative Implementation
-
-![](http://user.it.uu.se/~mire2439/randomremoveslist-linkedlist.jpg)
-
 # Conjectured Alternative Implementation
 
 The alternative implementation can be found in the branch `pair2/workloads` under the tag [`pair2-alternative-implementation`](https://github.com/Melkster/voc/tree/pair2-alternative-implementation).
@@ -93,3 +62,36 @@ When measuring the performance between the `ArrayList` and `LinkedList` implemen
 
 
 An interesting note is that we conjectured that both `SumNumbers` and `RandomRemovesList` ought to be slower in the new implementation due to worse spatial locality. However, `RandomRemovesList` seems to have been more negatively affected than `SumNumbers`. The reason for this are most likely that `RandomRemovesList` are have to traverse through the list many times and remove a node for each operation, while `SumNumbers` simply traverses through the list once. This leads to an exponential slow down for `RandomRemovesList` while only a linear one for `SumNumbers`.
+
+# Profiling Hot Spots for Java Workloads
+
+Profiling the Java code did not really tell us any meaningful information since the hotspots resided in the internal java implementation of `ArrayList` or `LinkedList`, which does not show up when profiling. Furthermore, it is difficult to separate the setup of each workload to the actual work of each workload. Despite this, screenshots of all workloads, both before and after, is found in this section.
+
+## SumNumbers 
+### Before Alternative Implementation
+
+![](http://user.it.uu.se/~jono4597/mp_course/sprint3/sum_numbers_method_profile.png)
+
+### After Alternative Implementation
+
+![](http://user.it.uu.se/~mire2439/sumnumbers-linkedlist.jpg)
+
+## InsertMany 
+
+### Before Alternative Implementation
+
+![](http://user.it.uu.se/~jono4597/mp_course/sprint3/insert_many_method_profile.png)
+
+### After Alternative Implementation
+
+![](http://user.it.uu.se/~mire2439/insertmany-linkedlist.jpg)
+
+## RandomRemoves
+
+### Before Alternative Implementation
+
+![](http://user.it.uu.se/~jono4597/mp_course/sprint3/random_removes_method_profile.png)
+
+### After Alternative Implementation
+
+![](http://user.it.uu.se/~mire2439/randomremoveslist-linkedlist.jpg)
