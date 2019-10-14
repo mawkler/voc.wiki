@@ -80,28 +80,28 @@ The times measured above is only for execution of the specific section of the co
 ## Concatenate  
 ### Before Alternative Implementation
 
-![](http://user.it.uu.se/~meos6185/maintenance_sprint3/ConcatenateList (old implementation).png)
+![](http://user.it.uu.se/~meos6185/maintenance_sprint3/ConcatenateList_old.png)
 
 ### After Alternative Implementation
 
-![](http://user.it.uu.se/~meos6185/maintenance_sprint3/ConcatenateList (new implementation).png)
+![](http://user.it.uu.se/~meos6185/maintenance_sprint3/ConcatenateList_new.png)
 
 ## Random Reads
 
 ### Before Alternative Implementation
 
-![](http://user.it.uu.se/~meos6185/maintenance_sprint3/RandomReadsList (old implementation).png)
+![](http://user.it.uu.se/~meos6185/maintenance_sprint3/RandomReadsList_old.png)
 
 ### After Alternative Implementation
 
-![](http://user.it.uu.se/~meos6185/maintenance_sprint3/RandomReadsList (new implementation).png)
+![](http://user.it.uu.se/~meos6185/maintenance_sprint3/RandomReadsList_new.png)
 
 ## Sort
 
 ### Before Alternative Implementation
 
-![](http://user.it.uu.se/~meos6185/maintenance_sprint3/SortLargeList (old implementation).png)
+![](http://user.it.uu.se/~meos6185/maintenance_sprint3/SortLargeList_old.png)
 
 ### After Alternative Implementation
 
-![](http://user.it.uu.se/~meos6185/maintenance_sprint3/SortLargeList (new implementation).png)
+![](http://user.it.uu.se/~meos6185/maintenance_sprint3/SortLargeList_new.png)
